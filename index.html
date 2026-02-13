@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Rodízio Organistas">
+    <meta name="theme-color" content="#6366f1">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Rodízio Organistas - Parque Belém</title>
+</head>
+<body>
+    <!-- Header fixo -->
+    <div class="header">
+        <div class="header-content">
+            <div class="app-title">🎵 Rodízio Organistas</div>
+            <div class="current-date" id="currentDate"></div>
+        </div>
+        
+        <!-- BOTÃO DE ORGANISTA NO HEADER -->
+        <div class="organist-selector-button" id="organistSelectorButton">
+            🎹 Selecionar Organista
+        </div>
+        
+        <!-- BOTÃO DE INSTALAÇÃO DO APP -->
+        <button class="install-app-button" id="installAppButton" style="display: none;">
+            📱 Instalar App
+        </button>
+        
+        <div class="toggle-container">
+            <input type="checkbox" id="highlightToggle" checked>
+            <span>Destacar hoje</span>
+        </div>
+    </div>
+
+    <!-- Seletor de Organista -->
+    <div class="organist-selector" id="organistSelector" style="display: none;">
+        <h3>🎹 Selecione seu nome para receber notificações</h3>
+        <div class="organist-grid">
+            <div class="organist-option" data-organist="Cleide">
+                <input type="radio" id="cleide" name="selectedOrganist" value="Cleide">
+                <label for="cleide">Cleide</label>
+            </div>
+            <div class="organist-option" data-organist="Madalena">
+                <input type="radio" id="madalena" name="selectedOrganist" value="Madalena">
+                <label for="madalena">Madalena</label>
+            </div>
+            <div class="organist-option" data-organist="Meire">
+                <input type="radio" id="meire" name="selectedOrganist" value="Meire">
+                <label for="meire">Meire</label>
+            </div>
+            <div class="organist-option" data-organist="Raquel">
+                <input type="radio" id="raquel" name="selectedOrganist" value="Raquel">
+                <label for="raquel">Raquel</label>
+            </div>
+            <div class="organist-option" data-organist="Marleme">
+                <input type="radio" id="marleme" name="selectedOrganist" value="Marleme">
+                <label for="marleme">Marleme</label>
+            </div>
+            <div class="organist-option" data-organist="Daniela">
+                <input type="radio" id="daniela" name="selectedOrganist" value="Daniela">
+                <label for="daniela">Daniela</label>
+            </div>
+            <div class="organist-option" data-organist="Telma">
+                <input type="radio" id="telma" name="selectedOrganist" value="Telma">
+                <label for="telma">Telma</label>
+            </div>
+            <div class="organist-option" data-organist="Euziane">
+                <input type="radio" id="euziane" name="selectedOrganist" value="Euziane">
+                <label for="euziane">Euziane</label>
+            </div>
+            <div class="organist-option" data-organist="Karina">
+                <input type="radio" id="karina" name="selectedOrganist" value="Karina">
+                <label for="karina">Karina</label>
+            </div>
+            <div class="organist-option" data-organist="Leila">
+                <input type="radio" id="leila" name="selectedOrganist" value="Leila">
+                <label for="leila">Leila</label>
+            </div>
+            <div class="organist-option" data-organist="Amanda">
+                <input type="radio" id="amanda" name="selectedOrganist" value="Amanda">
+                <label for="amanda">Amanda</label>
+            </div>
+            <div class="organist-option" data-organist="Ana Julia">
+                <input type="radio" id="anajulia" name="selectedOrganist" value="Ana Julia">
+                <label for="anajulia">Ana Julia</label>
+            </div>
+            <div class="organist-option" data-organist="Carla">
+                <input type="radio" id="carla" name="selectedOrganist" value="Carla">
+                <label for="carla">Carla</label>
+            </div>
+        </div>
+        <div class="notification-status" id="notificationStatus">
+            Selecione seu nome para ativar notificações personalizadas
+        </div>
+        <button class="close-selector-btn" id="closeSelectorBtn">
+            ❌ Fechar
+        </button>
+    </div>
+
+    <!-- Conteúdo principal -->
+    <div class="main-content">
+        <!-- Seção Escala Geral -->
+        <div class="section active" id="escala-geral">
+            <div class="section-title">RODÍZIO ORGANISTAS PARQUE BELÉM<br>JANEIRO A JUNHO 2025</div>
+            
+            <!-- Afinação -->
+            <div class="section-subtitle">🔧 AFINAÇÃO/ENSAIO - PRIMEIRO SÁBADO DO MÊS</div>
+            <div class="schedule-table">
+                <div class="table-container">
+                    <div class="schedule-grid afinacao-grid" id="afinacaoGridGeral"></div>
+                </div>
+            </div>
+
+            <!-- Rodízio Oficial -->
+            <div class="section-subtitle">🎵 RODÍZIO OFICIAL (Cultos Noturnos)</div>
+            <div class="schedule-table">
+                <div class="table-container">
+                    <div class="schedule-grid oficial-grid" id="oficialGridGeral"></div>
+                </div>
+            </div>
+
+            <!-- Meia Hora -->
+            <div class="section-subtitle">⏰ RODÍZIO MEIA HORA</div>
+            <div class="schedule-table">
+                <div class="table-container">
+                    <div class="schedule-grid meia-hora-grid" id="meiaHoraGridGeral"></div>
+                </div>
+            </div>
+
+            <!-- Jovens -->
+            <div class="section-subtitle">👥 RODÍZIO REUNIÃO DE JOVENS</div>
+            <div class="schedule-table">
+                <div class="table-container">
+                    <div class="schedule-grid jovens-grid" id="jovensGridGeral"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção Afinação Individual -->
+        <div class="section" id="afinacao">
+            <div class="section-title">🔧 AFINAÇÃO/ENSAIO - PRIMEIRO SÁBADO DO MÊS</div>
+            <div class="schedule-table">
+                <div class="table-container">
+                    <div class="schedule-grid afinacao-grid" id="afinacaoGrid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção Oficial Individual -->
+        <div class="section" id="oficial">
+            <div class="section-title">🎵 RODÍZIO OFICIAL</div>
+            <div class="schedule-table">
+                <div class="table-container">
+                    <div class="schedule-grid oficial-grid" id="oficialGrid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção Meia Hora Individual -->
+        <div class="section" id="meia-hora">
+            <div class="section-title">⏰ RODÍZIO MEIA HORA</div>
+            <div class="schedule-table">
+                <div class="table-container">
+                    <div class="schedule-grid meia-hora-grid" id="meiaHoraGrid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção Jovens Individual -->
+        <div class="section" id="jovens">
+            <div class="section-title">👥 RODÍZIO REUNIÃO DE JOVENS</div>
+            <div class="schedule-table">
+                <div class="table-container">
+                    <div class="schedule-grid jovens-grid" id="jovensGrid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegação inferior -->
+    <div class="tab-navigation">
+        <button class="tab-btn active" data-section="escala-geral">
+            <div class="tab-icon">📋</div>
+            <div>Escala Geral</div>
+        </button>
+        <button class="tab-btn" data-section="afinacao">
+            <div class="tab-icon">🔧</div>
+            <div>Afinação</div>
+        </button>
+        <button class="tab-btn" data-section="oficial">
+            <div class="tab-icon">🎵</div>
+            <div>Oficial</div>
+        </button>
+        <button class="tab-btn" data-section="meia-hora">
+            <div class="tab-icon">⏰</div>
+            <div>Meia Hora</div>
+        </button>
+        <button class="tab-btn" data-section="jovens">
+            <div class="tab-icon">👥</div>
+            <div>Jovens</div>
+        </button>
+    </div>
+
+    <script src="script.js?v=2.2"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(function(registration) {
+                        console.log('✅ ServiceWorker registrado com sucesso:', registration.scope);
+                    })
+                    .catch(function(error) {
+                        console.log('❌ Falha ao registrar ServiceWorker:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
